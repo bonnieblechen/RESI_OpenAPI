@@ -67,13 +67,5 @@ walkBrand('Growatt API/SSOT', /fault_code.*\.ya?ml$/i);
 walkBrand(brandPages, /\.tsx$/, true);
 for (const file of ['app/layout.tsx','lib/growatt-docs/index.ts','lib/growatt-docs/growatt-codes.ts']) applyBrand(file,true);
 
-for (const locale of ['en', 'zh-CN']) {
-  const path = 'docs/RELEASE_NOTES.' + locale + '.md';
-  const original = fs.readFileSync(path, 'utf8');
-  const title = original.match(/^# [^\r\n]+/m)?.[0];
-  const firstRelease = original.match(/^## 2026-04-24\s*\n[\s\S]*?(?=^## \d{4}-\d{2}-\d{2}|\s*$)/m);
-  const index = original.indexOf('## 2026-04-24');
-  if (!title || !firstRelease || index < 0) throw new Error('Initial release missing in ' + path);
-  const entry = original.slice(index).split(/\n(?:---\s*\n|## \d{4}-\d{2}-\d{2})/)[0].trimEnd();
-  fs.writeFileSync(path, title + '\n\n' + entry + '\n');
-}
+fs.writeFileSync('docs/RELEASE_NOTES.en.md', "# RESI OpenAPI Release Notes\n\n## 2026-12-09\n\nInitial release of the RESI OpenAPI documentation.\n");
+fs.writeFileSync('docs/RELEASE_NOTES.zh-CN.md', "# RESI OpenAPI 版本说明\n\n## 2026-12-09\n\nRESI OpenAPI 文档首次发布。\n");
