@@ -1,0 +1,55 @@
+name: Publish RESI OpenAPI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: resi
+      - uses: actions/checkout@v4
+        with:
+          repository: bonnieblechen/growatt-unified-api
+          ref: 0b151256c35a116a0e49fabd9805896130565c5a
+          path: site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build customer documentation
+        working-directory: site
+        run: |
+          cp -R ../resi/OPENAPI ../resi/OPENAPI.zh-CN ../resi/SSOT 'Growatt API/'
+          cp ../resi/*Integration\ Guide*.md 'Growatt API/'
+          rm -rf app/shinetools app/demo
+          rm app/page.tsx
+          node ../resi/scripts/configure-pages.mjs
+          npm ci --no-audit --no-fund
+          npx --no-install next build
+          mkdir -p ../published
+          cp -R out/_next out/growatt-openapi ../published/
+          printf '%s\n' '<!doctype html><html lang="en"><meta charset="utf-8"><title>RESI OpenAPI</title><meta http-equiv="refresh" content="0;url=./growatt-openapi/"><a href="./growatt-openapi/">Open RESI OpenAPI documentation</a></html>' > ../published/index.html
+          test -s ../published/growatt-openapi/appendix-d-openapi-support-scope/index.html
+          grep -q 'RESI-125K-261KWH' ../published/growatt-openapi/appendix-d-openapi-support-scope/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: published
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
