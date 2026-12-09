@@ -2,26 +2,22 @@
 
 ## 逆变器及电池
 
-| RESI 客户型号 |
-| :--- |
-| `RESI-1P5-10K-Y` |
-| `RESI-3P5-15K-Y` |
-| `RESI-B-7-84M` |
-| `RESI-B-7.0M` |
-| `RESI-B-7.0` |
-| `RESI-29.9-50K` |
-| `RESI-63-125K` |
-| `RESI-125K-261KWH` |
+1. RESI-1P5-10K-Y
+2. RESI-3P5-15K-Y
+3. RESI-B-7-84M
+4. RESI-B-7.0M
+5. RESI-B-7.0
+6. RESI-29.9-50K
+7. RESI-63-125K
+8. RESI-125K-261KWH
 
 ## 采集器
 
-| RESI 客户型号 |
-| :--- |
-| `RESI-DL` |
-| `RESI-HEM` |
-| `RESI-WLC` |
-| `RESI-EMSB` |
-| `RESI-LEMS` |
+1. RESI-DL
+2. RESI-HEM
+3. RESI-WLC
+4. RESI-EMSB
+5. RESI-LEMS
 
 ## 兼容性检查
 

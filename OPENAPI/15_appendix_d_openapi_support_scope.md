@@ -1,29 +1,25 @@
 # Appendix D RESI Product Compatibility
 
-The table lists the RESI customer model names for this integration. Verify endpoint, telemetry, and dispatch availability for each deployment. For battery components, data availability depends on the connected system. For data loggers and energy managers, verify which connected devices can be queried or controlled.
+The lists below show the RESI customer model names for this integration. Verify endpoint, telemetry, and dispatch availability for each deployment. For battery components, data availability depends on the connected system. For data loggers and energy managers, verify which connected devices can be queried or controlled.
 
 ## Inverters and Batteries
 
-| RESI customer model |
-| :--- |
-| `RESI-1P5-10K-Y` |
-| `RESI-3P5-15K-Y` |
-| `RESI-B-7-84M` |
-| `RESI-B-7.0M` |
-| `RESI-B-7.0` |
-| `RESI-29.9-50K` |
-| `RESI-63-125K` |
-| `RESI-125K-261KWH` |
+1. RESI-1P5-10K-Y
+2. RESI-3P5-15K-Y
+3. RESI-B-7-84M
+4. RESI-B-7.0M
+5. RESI-B-7.0
+6. RESI-29.9-50K
+7. RESI-63-125K
+8. RESI-125K-261KWH
 
 ## Data Loggers
 
-| RESI customer model |
-| :--- |
-| `RESI-DL` |
-| `RESI-HEM` |
-| `RESI-WLC` |
-| `RESI-EMSB` |
-| `RESI-LEMS` |
+1. RESI-DL
+2. RESI-HEM
+3. RESI-WLC
+4. RESI-EMSB
+5. RESI-LEMS
 
 ## Compatibility Checks
 
