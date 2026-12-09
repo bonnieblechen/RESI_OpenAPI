@@ -1,12 +1,12 @@
-# Growatt Open API Professional Integration Guide
+# RESI OpenAPI Professional Integration Guide
 
-This guide helps platform customers, aggregators, and VPP partners plan a reliable Growatt Open API integration. Follow the linked endpoint pages for the complete request parameters, response fields, and examples.
+This guide helps platform customers, aggregators, and VPP partners plan a reliable RESI OpenAPI integration. Follow the linked endpoint pages for the complete request parameters, response fields, and examples.
 
 ## 1 Choose an Authorization Model
 
 | Model | Use it when | Device authorization path |
 | :--- | :--- | :--- |
-| `authorization_code` | A Growatt end user grants your application access to devices | Obtain an authorization code, exchange it for a token, call `getDeviceList`, and bind selected devices |
+| `authorization_code` | A RESI end user grants your application access to devices | Obtain an authorization code, exchange it for a token, call `getDeviceList`, and bind selected devices |
 | `client_credentials` | Your server-to-server integration uses credentials issued for the platform | Obtain a token and call `bindDevice` with each device SN and PIN code |
 
 Keep `client_secret`, access tokens, and refresh tokens on a trusted backend. Do not expose them in browser code, mobile applications, logs, or URLs.
@@ -16,7 +16,7 @@ Keep `client_secret`, access tokens, and refresh tokens on a trusted backend. Do
 ```mermaid
 flowchart TD
     A["Obtain client credentials"] --> B{"Choose OAuth grant type"}
-    B -->|"authorization_code"| C["Direct the user to Growatt authorization"]
+    B -->|"authorization_code"| C["Direct the user to RESI authorization"]
     C --> D["Receive the authorization code"]
     D --> E["Exchange the code for a token"]
     E --> F["List and bind selected devices"]
@@ -30,7 +30,7 @@ flowchart TD
 
 ### `authorization_code`
 
-1. Direct the user to the Growatt authorization entry provided for your application.
+1. Direct the user to the RESI authorization entry provided for your application.
 2. Receive the authorization code at the registered `redirect_uri`.
 3. Exchange the code through `POST /oauth2/token`.
 4. Call `POST /oauth2/getDeviceList` and let the user select devices.

@@ -2,7 +2,7 @@
 
 ## 简要描述
 
-- 第三方平台需自行开发接收数据的功能接口，并向 Growatt 提供对应 URL。
+- 第三方平台需自行开发接收数据的功能接口，并向 RESI 提供对应 URL。
 - 归属于第三方平台下的设备会按固定数据类型向该 URL 推送高频数据。
 - 本页将推送 payload 单独定义，而不是复用查询模型。
 
@@ -10,19 +10,19 @@
 
 ```mermaid
 sequenceDiagram
-    participant Growatt as PushService
+    participant RESI as PushService
     participant Webhook as WebhookEndpoint
     participant Storage as EventStorage
     participant RuleEngine as RuleEngine
 
-    Growatt->>Webhook: 推送 dfcData
+    RESI->>Webhook: 推送 dfcData
     Webhook->>Webhook: 校验 payload
     alt Payload 合法
         Webhook->>Storage: 保存原始事件
         Webhook->>RuleEngine: 执行转换与规则处理
-        Webhook-->>Growatt: 返回 200
+        Webhook-->>RESI: 返回 200
     else Payload 非法
-        Webhook-->>Growatt: 返回 4xx
+        Webhook-->>RESI: 返回 4xx
     end
 ```
 

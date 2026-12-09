@@ -2,7 +2,7 @@
 
 ## 简要描述
 
-通过本接口获取调用 Growatt Open API 受保护接口所需的 `access_token`。支持 `authorization_code` 与 `client_credentials` 两种授权模式。
+通过本接口获取调用 RESI OpenAPI 受保护接口所需的 `access_token`。支持 `authorization_code` 与 `client_credentials` 两种授权模式。
 
 ## 请求
 
@@ -15,7 +15,7 @@
 ```mermaid
 sequenceDiagram
     participant Backend as 客户后端
-    participant OAuth as GrowattOAuthAPI
+    participant OAuth as RESIOAuthAPI
     participant Store as 安全Token存储
 
     Backend->>OAuth: POST /oauth2/token

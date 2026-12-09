@@ -1,13 +1,13 @@
-# Growatt Open API - Authentication Guide
+# RESI OpenAPI - Authentication Guide
 
-Growatt Open API supports OAuth 2.0 authorization-code and client-credentials integrations. Choose the grant type that matches how your customers authorize devices.
+RESI OpenAPI supports OAuth 2.0 authorization-code and client-credentials integrations. Choose the grant type that matches how your customers authorize devices.
 
 ## Recommended Integration Flow
 
 ```mermaid
 flowchart TD
     A["Start integration"] --> B{"Choose OAuth grant type"}
-    B -->|"Authorization Code"| C["Direct user to Growatt authorization"]
+    B -->|"Authorization Code"| C["Direct user to RESI authorization"]
     B -->|"Client Credentials"| D["Request a platform access token"]
     C --> E["Receive authorization code"]
     E --> F["Exchange code for token"]
@@ -25,12 +25,12 @@ flowchart TD
 
 | `grant_type` | Use case | Capability boundary |
 | :--- | :--- | :--- |
-| `authorization_code` | A Growatt end user grants your application access to devices | Supports `POST /oauth2/getDeviceList` |
+| `authorization_code` | A RESI end user grants your application access to devices | Supports `POST /oauth2/getDeviceList` |
 | `client_credentials` | A platform backend authenticates with its issued `client_id` and `client_secret` | Device binding requires `pinCode` |
 
 ## Authorization Code Prerequisites
 
-To use the `authorization_code` grant type, you must provide a **redirectURL** when registering your application with Growatt. This is the HTTPS endpoint where Growatt will redirect the page with authorization information after the end user completes the authorization flow.
+To use the `authorization_code` grant type, you must provide a **redirectURL** when registering your application with RESI. This is the HTTPS endpoint where RESI will redirect the page with authorization information after the end user completes the authorization flow.
 
 **redirectURL format requirements:**
 - Must use HTTPS in production
@@ -40,7 +40,7 @@ To use the `authorization_code` grant type, you must provide a **redirectURL** w
 **Example redirectURL:**
 ```
 https://your-domain.com/oauth/redirect
-https://api.your-service.com/integrations/growatt/auth
+https://api.your-service.com/integrations/RESI/auth
 ```
 
 Without a registered redirectURL, the authorization code flow cannot be initiated.
@@ -71,18 +71,18 @@ sequenceDiagram
     participant User as EndUser
     participant App as ClientApplication
     participant Backend as CustomerBackend
-    participant Growatt as GrowattAPI
+    participant RESI as RESIAPI
 
     User->>App: Start authorization
-    App->>Growatt: Open Growatt authorization
-    Growatt-->>Backend: Redirect with authorization code
-    Backend->>Growatt: POST /oauth2/token
-    Growatt-->>Backend: Return token response
-    Backend->>Growatt: Call API with bearer token
-    Growatt-->>Backend: Return API response
+    App->>RESI: Open RESI authorization
+    RESI-->>Backend: Redirect with authorization code
+    Backend->>RESI: POST /oauth2/token
+    RESI-->>Backend: Return token response
+    Backend->>RESI: Call API with bearer token
+    RESI-->>Backend: Return API response
     Backend-->>App: Return application result
 
-    Note over Backend,Growatt: Refresh only when a refresh token was issued
+    Note over Backend,RESI: Refresh only when a refresh token was issued
 ```
 
 ## Security Requirements

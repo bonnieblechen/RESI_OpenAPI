@@ -1,4 +1,4 @@
-# Growatt Open API 文档
+# RESI OpenAPI 文档
 
 本套文档用于帮助您完成应用认证、设备授权、设备信息与遥测查询、调度下发与回读，以及设备数据推送接收。
 
@@ -22,8 +22,8 @@ flowchart TD
 ```mermaid
 sequenceDiagram
     participant App as 客户应用
-    participant OAuth as GrowattOAuthAPI
-    participant Device as GrowattDeviceAPI
+    participant OAuth as RESIOAuthAPI
+    participant Device as RESIDeviceAPI
     participant Push as 客户Webhook
 
     App->>OAuth: POST /oauth2/token
@@ -68,14 +68,14 @@ sequenceDiagram
 
 ## 开始集成
 
-- [快速指南](/growatt-openapi/quick-guide)
-- [版本说明](/growatt-openapi/release-notes)
+- [快速指南](/RESI_OpenAPI/quick-guide)
+- [版本说明](/RESI_OpenAPI/release-notes)
 - [身份认证](./01_authentication.md)
 - [常见问题与排查](./11_api_troubleshooting.md)
 
 ## 附录
 
-- [附录 A Growatt Codes](/growatt-openapi/growatt-codes)
+- [附录 A RESI Codes](/RESI_OpenAPI/codes)
 - [附录 B 术语表](./13_ess_terminology.md)
 - [附录 C 语义模型](./14_ess_semantic_model.md)
 - [附录 D 产品兼容性](./15_appendix_d_openapi_support_scope.md)

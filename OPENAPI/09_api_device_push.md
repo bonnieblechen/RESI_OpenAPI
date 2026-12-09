@@ -2,7 +2,7 @@
 
 ## Brief Description
 
-- The third-party platform must implement its own receiving endpoint and provide that URL to Growatt.
+- The third-party platform must implement its own receiving endpoint and provide that URL to RESI.
 - Devices under the third-party platform push high-frequency data to that URL.
 - This page defines the push payload as its own payload definition rather than reusing the query model.
 
@@ -10,19 +10,19 @@
 
 ```mermaid
 sequenceDiagram
-    participant Growatt as PushService
+    participant RESI as PushService
     participant Webhook as WebhookEndpoint
     participant Storage as EventStorage
     participant RuleEngine as RuleEngine
 
-    Growatt->>Webhook: Push dfcData
+    RESI->>Webhook: Push dfcData
     Webhook->>Webhook: Validate payload
     alt Payload valid
         Webhook->>Storage: Save raw event
         Webhook->>RuleEngine: Run transformation and rules
-        Webhook-->>Growatt: Return 200
+        Webhook-->>RESI: Return 200
     else Payload invalid
-        Webhook-->>Growatt: Return 4xx
+        Webhook-->>RESI: Return 4xx
     end
 ```
 

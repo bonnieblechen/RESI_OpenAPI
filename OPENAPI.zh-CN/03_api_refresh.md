@@ -28,9 +28,9 @@ flowchart TD
 ```mermaid
 sequenceDiagram
     participant Backend as 客户后端
-    participant OAuth as GrowattOAuthAPI
+    participant OAuth as RESIOAuthAPI
     participant Store as 安全Token存储
-    participant API as GrowattDeviceAPI
+    participant API as RESIDeviceAPI
 
     Backend->>Store: 读取 refresh token
     Backend->>OAuth: POST /oauth2/refresh

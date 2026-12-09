@@ -1,13 +1,13 @@
-# Growatt Open API - 身份认证说明
+# RESI OpenAPI - 身份认证说明
 
-Growatt Open API 支持 OAuth 2.0 授权码模式与客户端凭证模式。请选择与客户设备授权方式匹配的授权模式。
+RESI OpenAPI 支持 OAuth 2.0 授权码模式与客户端凭证模式。请选择与客户设备授权方式匹配的授权模式。
 
 ## 推荐集成流程
 
 ```mermaid
 flowchart TD
     A["开始集成"] --> B{"选择 OAuth 授权模式"}
-    B -->|"授权码模式"| C["引导用户进入 Growatt 授权"]
+    B -->|"授权码模式"| C["引导用户进入 RESI 授权"]
     B -->|"客户端凭证模式"| D["申请平台 access token"]
     C --> E["接收 authorization code"]
     E --> F["用授权码换取 token"]
@@ -25,12 +25,12 @@ flowchart TD
 
 | `grant_type` | 适用场景 | 能力边界 |
 | :--- | :--- | :--- |
-| `authorization_code` | Growatt 终端用户授权您的应用访问设备 | 支持 `POST /oauth2/getDeviceList` |
+| `authorization_code` | RESI 终端用户授权您的应用访问设备 | 支持 `POST /oauth2/getDeviceList` |
 | `client_credentials` | 平台后端使用获发的 `client_id` 与 `client_secret` 认证 | 绑定设备时必须提供 `pinCode` |
 
 ## 授权码模式前置要求
 
-使用 `authorization_code` 授权模式时，您必须在向 Growatt 注册应用时提供 **回调URL（redirectURL）**。这是一个 HTTPS 端点，终端用户完成授权流程后，Growatt 会携带授权信息将页面重定向到该地址。
+使用 `authorization_code` 授权模式时，您必须在向 RESI 注册应用时提供 **回调URL（redirectURL）**。这是一个 HTTPS 端点，终端用户完成授权流程后，RESI 会携带授权信息将页面重定向到该地址。
 
 **回调URL（redirectURL）格式要求：**
 - 生产环境必须使用 HTTPS
@@ -40,7 +40,7 @@ flowchart TD
 **redirectURL 示例：**
 ```
 https://your-domain.com/oauth/redirect
-https://api.your-service.com/integrations/growatt/auth
+https://api.your-service.com/integrations/RESI/auth
 ```
 
 未注册 redirectURL 时，无法启动授权码流程。
@@ -71,18 +71,18 @@ sequenceDiagram
     participant User as 终端用户
     participant App as 客户应用
     participant Backend as 客户后端
-    participant Growatt as GrowattAPI
+    participant RESI as RESIAPI
 
     User->>App: 发起授权
-    App->>Growatt: 打开 Growatt 授权入口
-    Growatt-->>Backend: 携带授权码重定向
-    Backend->>Growatt: POST /oauth2/token
-    Growatt-->>Backend: 返回 token 响应
-    Backend->>Growatt: 携带 bearer token 调用 API
-    Growatt-->>Backend: 返回 API 响应
+    App->>RESI: 打开 RESI 授权入口
+    RESI-->>Backend: 携带授权码重定向
+    Backend->>RESI: POST /oauth2/token
+    RESI-->>Backend: 返回 token 响应
+    Backend->>RESI: 携带 bearer token 调用 API
+    RESI-->>Backend: 返回 API 响应
     Backend-->>App: 返回业务结果
 
-    Note over Backend,Growatt: 仅在签发 refresh token 时执行刷新
+    Note over Backend,RESI: 仅在签发 refresh token 时执行刷新
 ```
 
 ## 安全要求

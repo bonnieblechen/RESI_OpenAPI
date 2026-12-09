@@ -29,7 +29,7 @@ sequenceDiagram
 ### Brief Description
 
 - Get the device list that can be authorized to the third-party platform.
-- Prerequisite: the end user has already registered a Growatt account and added devices under that account.
+- Prerequisite: the end user has already registered a RESI account and added devices under that account.
 - Supported only in `authorization_code` mode.
 
 ### Request URL

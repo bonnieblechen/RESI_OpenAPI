@@ -20,9 +20,6 @@ edit('lib/growatt-docs/index.ts', text => text
 edit('app/growatt-openapi/appendix-d-openapi-support-scope/page.tsx', text => text
   .replace(/      subheadingByLocale=\{\{[\s\S]*?\}\}\n/, '')
   .replace('Appendix D Supported Inverter Models | Growatt Open API Docs', 'Product Compatibility | RESI OpenAPI'));
-for (const folder of ['OPENAPI', 'OPENAPI.zh-CN']) {
-  edit('Growatt API/' + folder + '/README.md', text => text.replace(/^# Growatt Open API/m, '# RESI OpenAPI'));
-}
 
 const docs = 'app/growatt-openapi';
 edit(docs + '/docs-shell.tsx', s => s.replaceAll('/growatt-openapi/', '/').replaceAll('"/growatt-openapi"', '"/"'));
@@ -67,7 +64,7 @@ walkBrand('Growatt API/SSOT', /fault_code.*\.ya?ml$/i);
 walkBrand(brandPages, /\.tsx$/, true);
 for (const file of ['app/layout.tsx','lib/growatt-docs/index.ts','lib/growatt-docs/growatt-codes.ts']) applyBrand(file,true);
 
-fs.writeFileSync('docs/RELEASE_NOTES.en.md', "# RESI OpenAPI Release Notes\n\n## 2026-12-09\n\nInitial release of the RESI OpenAPI documentation.\n");
-fs.writeFileSync('docs/RELEASE_NOTES.zh-CN.md', "# RESI OpenAPI 版本说明\n\n## 2026-12-09\n\nRESI OpenAPI 文档首次发布。\n");
+fs.copyFileSync('../resi/docs/RELEASE_NOTES.en.md', 'docs/RELEASE_NOTES.en.md');
+fs.copyFileSync('../resi/docs/RELEASE_NOTES.zh-CN.md', 'docs/RELEASE_NOTES.zh-CN.md');
 
 fs.appendFileSync(brandPages + '/docs.css', '\n.growatt-docs-content :is(#逆变器及电池, #采集器, #inverters-and-batteries, #data-loggers) + ol { list-style-type: decimal; }\n');

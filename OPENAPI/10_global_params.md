@@ -7,7 +7,7 @@ Use the production base URL assigned to your integration region:
 - Global: `https://opencloud.growatt.com`
 - Australia: `https://opencloud-au.growatt.com`
 
-Use the same region for authorization, token, and device API calls. If you are unsure which region applies to your account, confirm it with your Growatt representative before integration.
+Use the same region for authorization, token, and device API calls. If you are unsure which region applies to your account, confirm it with your RESI representative before integration.
 
 ## Request Preparation Flow
 
@@ -28,7 +28,7 @@ flowchart TD
 ```mermaid
 sequenceDiagram
     participant Client as CustomerBackend
-    participant API as GrowattAPI
+    participant API as RESIAPI
     participant Auth as CustomerAuthService
 
     Client->>API: Call API with bearer token

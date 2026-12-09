@@ -1,4 +1,4 @@
-# Growatt Open API Documentation
+# RESI OpenAPI Documentation
 
 Use this documentation to authenticate your application, authorize devices, query device information and telemetry, send dispatch commands, read dispatch settings, and receive device-data push messages.
 
@@ -22,8 +22,8 @@ flowchart TD
 ```mermaid
 sequenceDiagram
     participant App as ClientApplication
-    participant OAuth as GrowattOAuthAPI
-    participant Device as GrowattDeviceAPI
+    participant OAuth as RESIOAuthAPI
+    participant Device as RESIDeviceAPI
     participant Push as CustomerWebhook
 
     App->>OAuth: POST /oauth2/token
@@ -68,14 +68,14 @@ sequenceDiagram
 
 ## Start Here
 
-- [Quick Guide](/growatt-openapi/quick-guide)
-- [Release Notes](/growatt-openapi/release-notes)
+- [Quick Guide](/RESI_OpenAPI/quick-guide)
+- [Release Notes](/RESI_OpenAPI/release-notes)
 - [Authentication](./01_authentication.md)
 - [Troubleshooting FAQ](./11_api_troubleshooting.md)
 
 ## Appendices
 
-- [Appendix A Growatt Codes](/growatt-openapi/growatt-codes)
+- [Appendix A RESI Codes](/RESI_OpenAPI/codes)
 - [Appendix B Glossary](./13_ess_terminology.md)
 - [Appendix C Semantic Model](./14_ess_semantic_model.md)
 - [Appendix D Product Compatibility](./15_appendix_d_openapi_support_scope.md)

@@ -7,7 +7,7 @@
 - 全球：`https://opencloud.growatt.com`
 - 澳洲：`https://opencloud-au.growatt.com`
 
-授权、token 与设备 API 必须使用同一区域。如果无法确定账号所属区域，请在接入前向 Growatt 对接人员确认。
+授权、token 与设备 API 必须使用同一区域。如果无法确定账号所属区域，请在接入前向 RESI 对接人员确认。
 
 ## 请求准备流程
 
@@ -28,7 +28,7 @@ flowchart TD
 ```mermaid
 sequenceDiagram
     participant Client as 客户后端
-    participant API as GrowattAPI
+    participant API as RESIAPI
     participant Auth as 客户认证服务
 
     Client->>API: 携带 bearer token 调用 API

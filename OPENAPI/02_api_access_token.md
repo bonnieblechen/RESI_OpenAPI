@@ -2,7 +2,7 @@
 
 ## Brief Description
 
-Use this endpoint to obtain the `access_token` required by protected Growatt Open API endpoints. It supports `authorization_code` and `client_credentials` grant types.
+Use this endpoint to obtain the `access_token` required by protected RESI OpenAPI endpoints. It supports `authorization_code` and `client_credentials` grant types.
 
 ## Request
 
@@ -15,7 +15,7 @@ Use this endpoint to obtain the `access_token` required by protected Growatt Ope
 ```mermaid
 sequenceDiagram
     participant Backend as CustomerBackend
-    participant OAuth as GrowattOAuthAPI
+    participant OAuth as RESIOAuthAPI
     participant Store as SecureTokenStore
 
     Backend->>OAuth: POST /oauth2/token

@@ -1,12 +1,12 @@
-# Growatt Open API 专业集成指南
+# RESI OpenAPI 专业集成指南
 
-本指南面向平台客户、聚合商与 VPP 合作方，帮助您规划稳定的 Growatt Open API 接入。完整的请求参数、返回字段和示例请以对应接口页面为准。
+本指南面向平台客户、聚合商与 VPP 合作方，帮助您规划稳定的 RESI OpenAPI 接入。完整的请求参数、返回字段和示例请以对应接口页面为准。
 
 ## 1 选择授权模式
 
 | 模式 | 适用场景 | 设备授权路径 |
 | :--- | :--- | :--- |
-| `authorization_code` | Growatt 终端用户主动授权您的应用访问设备 | 获取授权码、换取 token、调用 `getDeviceList`，再绑定用户选择的设备 |
+| `authorization_code` | RESI 终端用户主动授权您的应用访问设备 | 获取授权码、换取 token、调用 `getDeviceList`，再绑定用户选择的设备 |
 | `client_credentials` | 您的平台使用已签发的凭证进行服务端到服务端接入 | 获取 token，并使用设备 SN 与 PIN Code 调用 `bindDevice` |
 
 `client_secret`、access token 和 refresh token 必须保存在可信后端，不得暴露在浏览器代码、移动应用、日志或 URL 中。
@@ -16,7 +16,7 @@
 ```mermaid
 flowchart TD
     A["获取客户端凭证"] --> B{"选择 OAuth 授权模式"}
-    B -->|"authorization_code"| C["引导用户进入 Growatt 授权页"]
+    B -->|"authorization_code"| C["引导用户进入 RESI 授权页"]
     C --> D["接收 authorization code"]
     D --> E["用授权码换取 token"]
     E --> F["查询并绑定用户选择的设备"]
@@ -30,7 +30,7 @@ flowchart TD
 
 ### `authorization_code`
 
-1. 将用户引导至为您的应用提供的 Growatt 授权入口。
+1. 将用户引导至为您的应用提供的 RESI 授权入口。
 2. 在已登记的 `redirect_uri` 接收授权码。
 3. 通过 `POST /oauth2/token` 用授权码换取 token。
 4. 调用 `POST /oauth2/getDeviceList`，由用户选择需要授权的设备。

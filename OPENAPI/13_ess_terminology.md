@@ -1,6 +1,6 @@
 # ESS Terminology Glossary
 
-This page standardizes the bilingual ESS terminology used in Growatt Open API documentation. It does not rename published JSON keys, endpoint names, or enum values.
+This page standardizes the bilingual ESS terminology used in RESI OpenAPI documentation. It does not rename published JSON keys, endpoint names, or enum values.
 
 ## Usage Rules
 
@@ -44,4 +44,4 @@ This page standardizes the bilingual ESS terminology used in Growatt Open API do
 - [Device Data Push API](./09_api_device_push.md)
 - [Global Parameters](./10_global_params.md)
 - [ESS Semantic Model](./13_ess_semantic_model.md)
-- [../Growatt Open API Professional Integration Guide.md](../Growatt Open API Professional Integration Guide.md)
+- [../RESI OpenAPI Professional Integration Guide.md](/RESI_OpenAPI/quick-guide/)
