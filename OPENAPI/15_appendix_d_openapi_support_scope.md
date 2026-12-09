@@ -2,21 +2,28 @@
 
 The table lists the RESI customer model names for this integration. Verify endpoint, telemetry, and dispatch availability for each deployment. For battery components, data availability depends on the connected system. For data loggers and energy managers, verify which connected devices can be queried or controlled.
 
-| Product category | RESI customer model | Variant / component |
-| :--- | :--- | :--- |
-| Energy storage system | `RESI-1P5-10K-Y` | Y = 1–7 |
-| Energy storage system | `RESI-3P5-15K-Y` | Y = 1–7 |
-| Energy storage system | `RESI-B-7-84M` | System |
-| Energy storage system | `RESI-B-7.0M` | MM |
-| Energy storage system | `RESI-B-7.0` | BM |
-| Energy storage system | `RESI-29.9-50K` | — |
-| Energy storage system | `RESI-63-125K` | — |
-| Energy storage system | `RESI-125K-261KWH` | — |
-| Energy interconnection | `RESI-DL` | — |
-| Energy interconnection | `RESI-HEM` | — |
-| Energy interconnection | `RESI-WLC` | — |
-| Energy interconnection | `RESI-EMSB` | — |
-| Energy interconnection | `RESI-LEMS` | — |
+## Inverters and Batteries
+
+| RESI customer model |
+| :--- |
+| `RESI-1P5-10K-Y` |
+| `RESI-3P5-15K-Y` |
+| `RESI-B-7-84M` |
+| `RESI-B-7.0M` |
+| `RESI-B-7.0` |
+| `RESI-29.9-50K` |
+| `RESI-63-125K` |
+| `RESI-125K-261KWH` |
+
+## Data Loggers
+
+| RESI customer model |
+| :--- |
+| `RESI-DL` |
+| `RESI-HEM` |
+| `RESI-WLC` |
+| `RESI-EMSB` |
+| `RESI-LEMS` |
 
 ## Compatibility Checks
 
