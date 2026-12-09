@@ -34,10 +34,24 @@ jobs:
           npm ci --no-audit --no-fund
           npx --no-install next build
           mkdir -p ../published
-          cp -R out/_next out/growatt-openapi ../published/
-          printf '%s\n' '<!doctype html><html lang="en"><meta charset="utf-8"><title>RESI OpenAPI</title><meta http-equiv="refresh" content="0;url=./growatt-openapi/"><a href="./growatt-openapi/">Open RESI OpenAPI documentation</a></html>' > ../published/index.html
-          test -s ../published/growatt-openapi/appendix-d-openapi-support-scope/index.html
-          grep -q 'RESI-125K-261KWH' ../published/growatt-openapi/appendix-d-openapi-support-scope/index.html
+          cp -R out/. ../published/
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const root = '../published';
+          const old = path.join(root, 'growatt-openapi');
+          const pages = ['', ...fs.readdirSync(root).filter(name => name !== 'growatt-openapi' && fs.existsSync(path.join(root, name, 'index.html')))];
+          for (const slug of pages) {
+            const target = '/RESI_OpenAPI/' + (slug ? slug + '/' : '');
+            const dir = path.join(old, slug === 'codes' ? 'growatt-codes' : slug);
+            fs.mkdirSync(dir, {recursive: true});
+            fs.writeFileSync(path.join(dir, 'index.html'), '<!doctype html><meta charset="utf-8"><script>location.replace('+JSON.stringify(target)+'+location.search+location.hash)</script><meta http-equiv="refresh" content="0;url='+target+'"><a href="'+target+'">RESI OpenAPI</a>');
+          }
+          JS
+          test -s ../published/release-notes/index.html
+          test -s ../published/codes/index.html
+          grep -q 'RESI-125K-261KWH' ../published/appendix-d-openapi-support-scope/index.html
+          grep -q '/RESI_OpenAPI/release-notes' ../published/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: published

@@ -17,11 +17,24 @@ edit('lib/growatt-docs/index.ts', text => text
   .replace(/    \{\s+slug: GROWATT_PROTOCOL_MAPPING_SLUG,[\s\S]*?requiresDocumentNavigation: true,\s+\},/, '')
   .replaceAll('Appendix D Supported Inverter Models', 'Appendix D Product Compatibility')
   .replaceAll('附录 D 支持的逆变器型号', '产品兼容性'));
-edit('lib/growatt-docs/markdown.ts', text => text.replace('return String(result);',
-  'return String(result).replaceAll(\'href="/growatt-openapi\', \'href="' + project + '/growatt-openapi\');'));
 edit('app/growatt-openapi/appendix-d-openapi-support-scope/page.tsx', text => text
   .replace(/      subheadingByLocale=\{\{[\s\S]*?\}\}\n/, '')
   .replace('Appendix D Supported Inverter Models | Growatt Open API Docs', 'Product Compatibility | RESI OpenAPI'));
 for (const folder of ['OPENAPI', 'OPENAPI.zh-CN']) {
   edit('Growatt API/' + folder + '/README.md', text => text.replace(/^# Growatt Open API/m, '# RESI OpenAPI'));
 }
+
+const docs = 'app/growatt-openapi';
+edit(docs + '/docs-shell.tsx', s => s.replaceAll('/growatt-openapi/', '/').replaceAll('"/growatt-openapi"', '"/"'));
+edit(docs + '/not-found.tsx', s => s.replaceAll('/growatt-openapi', '/'));
+edit('lib/growatt-docs/link-rewriter.ts', s => s.replace('"/growatt-openapi"', JSON.stringify(project)));
+edit('lib/growatt-docs/growatt-codes.ts', s => s.replace('= "growatt-codes"', '= "codes"'));
+for (const folder of ['OPENAPI', 'OPENAPI.zh-CN']) {
+  for (const name of fs.readdirSync('Growatt API/' + folder).filter(n => n.endsWith('.md'))) {
+    const path = 'Growatt API/' + folder + '/' + name;
+    const input = fs.readFileSync(path, 'utf8');
+    fs.writeFileSync(path, input.replaceAll('/growatt-openapi/growatt-codes', '/growatt-openapi/codes').replaceAll('](/growatt-openapi/', '](' + project + '/'));
+  }
+}
+fs.renameSync(docs + '/growatt-codes', docs + '/codes');
+fs.renameSync(docs, 'app/(documentation)');
