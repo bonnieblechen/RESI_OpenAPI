@@ -22,7 +22,7 @@
 | `POST /oauth2/deviceDispatch` | `deviceDispatch` | 5s | `CLIENT_AND_DEVICE` |
 | `POST /oauth2/readDeviceDispatch` | `readDeviceDispatch` | 5s | `CLIENT_AND_DEVICE` |
 | `POST /oauth2/getDeviceList` | `getApiDeviceList` | 10 次/分钟 | `CLIENT_AND_ENDUSER` |
-| `POST /oauth2/getDeviceListAuthed` | `getApiDeviceListAuth` | 5 次/分钟 | `CLIENT_AND_ENDUSER`；`CLIENT_ONLY` |
+| `POST /oauth2/getDeviceListAuthed` | `getApiDeviceListAuth` | 10 次/分钟 | `CLIENT_AND_ENDUSER`；`CLIENT_ONLY` |
 
 ---
 
