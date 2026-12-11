@@ -1,19 +1,14 @@
 # Global Parameters
 
-## Production Base URLs
+## Production Base URL
 
-Use the production base URL assigned to your integration region:
-
-- Global: `https://opencloud.growatt.com`
-- Australia: `https://opencloud-au.growatt.com`
-
-Use the same region for authorization, token, and device API calls. If you are unsure which region applies to your account, confirm it with your RESI representative before integration.
+For authorization, token, and device API calls, append the endpoint path to `https://opencloud.resi.energy`.
 
 ## Request Preparation Flow
 
 ```mermaid
 flowchart TD
-    A["Select the assigned production region"] --> B["Build the endpoint URL"]
+    A["Use the RESI production base URL"] --> B["Build the endpoint URL"]
     B --> C["Attach bearer access token"]
     C --> D["Send endpoint-specific request body"]
     D --> E{"Response code"}

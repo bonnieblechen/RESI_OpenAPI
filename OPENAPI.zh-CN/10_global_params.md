@@ -2,18 +2,13 @@
 
 ## 正式环境基础地址
 
-请使用为您的接入区域分配的正式环境基础地址：
-
-- 全球：`https://opencloud.growatt.com`
-- 澳洲：`https://opencloud-au.growatt.com`
-
-授权、token 与设备 API 必须使用同一区域。如果无法确定账号所属区域，请在接入前向 RESI 对接人员确认。
+调用授权、令牌和设备接口时，请将接口路径拼接到 `https://opencloud.resi.energy` 后。
 
 ## 请求准备流程
 
 ```mermaid
 flowchart TD
-    A["选择已分配的正式区域"] --> B["拼接接口 URL"]
+    A["使用 RESI 正式环境基础地址"] --> B["拼接接口 URL"]
     B --> C["携带 bearer access token"]
     C --> D["发送接口规定的请求体"]
     D --> E{"响应 code"}

@@ -1111,11 +1111,7 @@ sequenceDiagram
 ### Domains
 
 **Production Environment:**
-*   `https://opencloud.growatt.com`
-*   `https://opencloud-au.growatt.com`
-
-**Test Environment:**
-*   `https://opencloud-test.growatt.com`
+*   `https://opencloud.resi.energy`
 
 ### Permission Parameters Description
 
