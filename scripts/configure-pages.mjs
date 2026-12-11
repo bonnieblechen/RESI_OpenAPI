@@ -25,6 +25,7 @@ const docs = 'app/growatt-openapi';
 edit(docs + '/docs-shell.tsx', s => s.replaceAll('/growatt-openapi/', '/').replaceAll('"/growatt-openapi"', '"/"'));
 edit(docs + '/not-found.tsx', s => s.replaceAll('/growatt-openapi', '/'));
 edit('lib/growatt-docs/link-rewriter.ts', s => s.replace('"/growatt-openapi"', JSON.stringify(project)));
+fs.copyFileSync('../resi/lib/growatt-docs/growatt-codes.ts', 'lib/growatt-docs/growatt-codes.ts');
 edit('lib/growatt-docs/growatt-codes.ts', s => s.replace('= "growatt-codes"', '= "codes"'));
 for (const folder of ['OPENAPI', 'OPENAPI.zh-CN']) {
   for (const name of fs.readdirSync('Growatt API/' + folder).filter(n => n.endsWith('.md'))) {

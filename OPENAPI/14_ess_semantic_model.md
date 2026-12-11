@@ -1,9 +1,9 @@
-# RESI ESS Semantic Model and Dispatch Specification
+# Growatt ESS Semantic Model and Dispatch Specification
 
 **Version**: v1.1
 **Status**: Customer Integration Reference
 
-**Scope**: VPP-relevant RESI OpenAPI runtime telemetry semantics and dispatch interpretation
+**Scope**: VPP-relevant Growatt Open API runtime telemetry semantics and dispatch interpretation
 
 **Audience**: API integrators, solution architects, and customer implementation teams
 

@@ -1,6 +1,6 @@
 # 储能术语表
 
-本页统一 RESI OpenAPI 文档中使用的中英双语储能术语，不改动已发布的 JSON 字段名、接口名或枚举值。
+本页统一 Growatt Open API 文档中使用的中英双语储能术语，不改动已发布的 JSON 字段名、接口名或枚举值。
 
 ## 使用规则
 
@@ -44,4 +44,4 @@
 - [设备数据推送 API](./09_api_device_push.md)
 - [全局参数说明](./10_global_params.md)
 - [ESS 语义模型](./13_ess_semantic_model.md)
-- [../RESI OpenAPI Professional Integration Guide.zh-CN.md](/RESI_OpenAPI/quick-guide/)
+- [../Growatt Open API Professional Integration Guide.zh-CN.md](../Growatt Open API Professional Integration Guide.zh-CN.md)
