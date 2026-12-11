@@ -13,6 +13,11 @@ edit('next.config.ts', text => text.replace('output: "export",',
 edit('app/growatt-openapi/docs-shell.tsx', text => text
   .replaceAll('Growatt Open API', 'RESI OpenAPI')
   .replace('href={href}', 'href={"' + project + '" + href}'));
+edit('app/growatt-openapi/page.tsx', text => text
+  .replace('import { getBuildInfo } from "@/lib/build-info";\n', '')
+  .replace('overviewZh, buildInfo]', 'overviewZh]')
+  .replace('    getBuildInfo(),\n', '')
+  .replace('      buildInfo={buildInfo}\n', ''));
 edit('lib/growatt-docs/index.ts', text => text
   .replace(/    \{\s+slug: GROWATT_PROTOCOL_MAPPING_SLUG,[\s\S]*?requiresDocumentNavigation: true,\s+\},/, '')
   .replaceAll('Appendix D Supported Inverter Models', 'Appendix D Product Compatibility')
